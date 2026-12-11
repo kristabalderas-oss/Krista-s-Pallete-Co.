@@ -664,6 +664,103 @@
       .nav-links, .nav-actions .search-wrap, .login-btn { display: none; }
       .hamburger { display: block; }
     }
+
+    /* =====================================================
+       NEW: Studio Lab (Palette Mixer + Paint with Krista)
+    ===================================================== */
+    .lab-section { padding: 88px 0 20px; }
+    .lab-grid { display: grid; grid-template-columns: 1.2fr .8fr; gap: 26px; align-items: start; }
+    .lab-card { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg); padding: 22px; box-shadow: var(--shadow-soft); min-width: 0; }
+    .lab-card h3 { font-family: var(--font-serif); font-size: 1.08rem; margin: 20px 0 10px; }
+    .lab-card h3:first-child { margin-top: 0; }
+    .lab-card canvas { display: block; width: 100%; height: auto; border-radius: var(--radius-md); border: 1px solid var(--border-subtle); }
+    .lab-card input[type="range"] { width: 100%; accent-color: var(--accent-terracotta); cursor: pointer; }
+    .btn[disabled] { opacity: .45; cursor: not-allowed; transform: none !important; box-shadow: none; }
+    .mini-btn { font-size: .76rem; font-weight: 600; padding: 5px 12px; border-radius: 999px; border: 1px solid var(--border-subtle); background: var(--bg-linen); color: var(--ink-primary); transition: all .2s; }
+    .mini-btn:hover { background: var(--accent-terracotta); border-color: var(--accent-terracotta); color: #fff; }
+    .lab-note { font-size: .74rem; color: var(--ink-muted); margin-top: 8px; }
+
+    /* Palette Mixer */
+    .mx-stage canvas { background: #2a2623; }
+    .mx-readout { display: flex; align-items: center; gap: 14px; margin-top: 14px; }
+    .mx-chip { width: 46px; height: 46px; border-radius: 50%; border: 2px solid rgba(255, 255, 255, .25); background: var(--bg-linen); flex-shrink: 0; transition: background .3s; }
+    .mx-readout strong { display: block; font-size: .98rem; }
+    .mx-readout small { color: var(--ink-muted); font-size: .8rem; }
+    .mx-pigments { display: grid; grid-template-columns: repeat(auto-fill, minmax(128px, 1fr)); gap: 8px; }
+    .mx-pig { display: flex; align-items: center; gap: 9px; padding: 8px 10px; border-radius: 12px; background: var(--bg-linen); border: 1.5px solid var(--border-subtle); text-align: left; color: var(--ink-primary); transition: all .2s; }
+    .mx-pig:hover { border-color: var(--accent-terracotta); transform: translateY(-1px); }
+    .mx-pig[aria-pressed="true"] { border-color: var(--accent-gold); background: rgba(212, 163, 89, .14); }
+    .tube-colors { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 16px; }
+    .tube-swatch { width: 34px; height: 34px; border-radius: 50%; border: 2px solid rgba(255,255,255,.22); cursor: pointer; padding: 0; transition: transform .2s; }
+    .tube-swatch:hover { transform: scale(1.1); }
+    .tube-swatch[aria-pressed="true"] { outline: 2px solid var(--accent, #C9694A); outline-offset: 3px; }
+    .tube-label { font-size: .84rem; margin-bottom: 6px; }
+    .cart-color-dot { display: inline-block; width: 11px; height: 11px; border-radius: 50%; margin-right: 6px; vertical-align: middle; border: 1px solid rgba(255,255,255,.35); }
+    .mx-dot { display: inline-block; width: 24px; height: 24px; border-radius: 50%; flex-shrink: 0; border: 2px solid rgba(255, 255, 255, .22); }
+    .mx-pig .t { display: block; font-size: .78rem; font-weight: 600; line-height: 1.2; }
+    .mx-pig .s { display: block; font-size: .66rem; color: var(--ink-muted); }
+    .mx-row { display: grid; grid-template-columns: 138px 1fr 42px; gap: 10px; align-items: center; margin-bottom: 8px; font-size: .82rem; }
+    .mx-row label { display: flex; align-items: center; gap: 8px; font-weight: 600; min-width: 0; }
+    .mx-row output { text-align: right; font-weight: 700; }
+    .mx-empty { font-size: .84rem; color: var(--ink-muted); }
+    .mx-actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 16px 0 4px; }
+    .mx-actions .btn { padding: 11px 18px; font-size: .86rem; }
+    .mx-save { display: flex; gap: 10px; align-items: flex-start; margin-top: 8px; }
+    .mx-save .form-field { flex: 1; margin-bottom: 0; }
+    .mx-save .btn { margin-top: 24px; padding: 11px 18px; font-size: .86rem; }
+    .mx-saved { list-style: none; }
+    .mx-saved li { display: flex; align-items: center; gap: 10px; padding: 9px 0; border-bottom: 1px solid var(--border-subtle); font-size: .84rem; }
+    .mx-saved li.mx-empty { display: block; border: 0; }
+    .mx-minidots { display: flex; flex-shrink: 0; }
+    .mx-minidots i { width: 20px; height: 20px; border-radius: 50%; border: 2px solid var(--bg-card); margin-left: -7px; }
+    .mx-minidots i:first-child { margin-left: 0; }
+    .mx-saved-info { flex: 1; min-width: 0; }
+    .mx-saved-info strong { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .mx-saved-info small { color: var(--ink-muted); font-size: .72rem; }
+
+    /* Paint with Krista */
+    .ps-wrap { position: relative; }
+    .ps-wrap canvas { background: #F6F0E4; cursor: crosshair; touch-action: none; }
+    .ps-hint { position: absolute; inset: 0; display: grid; place-items: center; pointer-events: none; color: #8a7f72; font-family: var(--font-serif); font-style: italic; font-size: 1.2rem; transition: opacity .4s; }
+    .ps-hint.hide { opacity: 0; }
+    .ps-toolbar { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+    .ps-toolbar .btn { padding: 10px 18px; font-size: .84rem; }
+    .ps-brush { border: 1.5px solid var(--border-subtle); border-radius: var(--radius-md); padding: 12px; margin-bottom: 10px; background: var(--bg-linen); transition: all .2s; }
+    .ps-brush.active { border-color: var(--accent-terracotta); background: rgba(201, 105, 74, .13); }
+    .ps-brush-pick { display: block; width: 100%; text-align: left; color: var(--ink-primary); }
+    .ps-brush-pick strong { display: block; font-family: var(--font-serif); font-size: 1rem; }
+    .ps-brush-pick small { color: var(--ink-muted); font-size: .78rem; }
+    .ps-brush-prod { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 9px; font-size: .74rem; color: var(--ink-muted); }
+    .ps-brush-prod .add-btn { padding: 6px 12px; font-size: .76rem; flex-shrink: 0; }
+    .ps-colors { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .ps-sw { width: 28px; height: 28px; border-radius: 50%; border: 2px solid rgba(255, 255, 255, .25); transition: transform .15s; }
+    .ps-sw:hover { transform: scale(1.12); }
+    .ps-sw.active { outline: 2px solid var(--accent-gold); outline-offset: 2px; }
+    .lab-card input[type="color"] { width: 34px; height: 34px; padding: 0; border: 0; background: none; border-radius: 50%; cursor: pointer; }
+    .ps-colors-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 12px; }
+    .ps-size { display: flex; align-items: center; gap: 12px; }
+    .ps-size output { min-width: 42px; text-align: right; font-weight: 700; font-size: .84rem; }
+    :focus-visible { outline-color: var(--accent-gold); }
+
+    @media (max-width: 960px) {
+      .lab-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 600px) {
+      .lab-section { padding-top: 70px; }
+      .lab-card { padding: 16px; }
+      .ps-hint { font-size: 1rem; text-align: center; padding: 0 14px; }
+      .mx-row { grid-template-columns: 112px 1fr 38px; }
+      .mx-save { flex-direction: column; }
+      .mx-save .form-field { width: 100%; }
+      .mx-save .btn { margin-top: 0; width: 100%; }
+      .mx-actions .btn { flex: 1 1 100%; }
+    }
+
+    /* keep the extra "Studio Lab" nav link from crowding the navbar on 1440-1535px screens */
+    @media (min-width: 1440px) and (max-width: 1535px) {
+      .nav-links { gap: 11px; }
+      .nav-link { font-size: .83rem; }
+    }
   </style>
 </head>
 <body>
@@ -726,6 +823,7 @@
         <button class="nav-link js-cat" data-category="Paper">Papers &amp; Sketchbooks</button>
         <button class="nav-link js-cat" data-category="Kits">Curated Kits</button>
         <a href="#artworks" class="nav-link">Artworks</a>
+        <a href="#palette-mixer" class="nav-link">Studio Lab</a>
         <a href="#about-krista" class="nav-link">Krista's Story</a>
       </nav>
 
@@ -759,6 +857,8 @@
         <button class="m-link js-cat" data-category="Paper">Papers &amp; Sketchbooks</button>
         <button class="m-link js-cat" data-category="Kits">Curated Kits</button>
         <a href="#artworks" class="m-link" data-close-menu>Artworks</a>
+        <a href="#palette-mixer" class="m-link" data-close-menu>Palette Mixer</a>
+        <a href="#paint-studio" class="m-link" data-close-menu>Paint with Krista</a>
         <a href="#about-krista" class="m-link" data-close-menu>Krista's Story</a>
         <button class="m-link" id="mobileLoginBtn">Log in / Sign up</button>
       </div>
@@ -923,6 +1023,88 @@
       </div>
     </section>
 
+    <!-- Palette Mixer -->
+    <section class="lab-section" id="palette-mixer" aria-labelledby="mixerTitle">
+      <div class="container">
+        <div class="section-header center reveal">
+          <span class="eyebrow">Studio Lab · Colour</span>
+          <h2 id="mixerTitle">Mix like <em>Krista</em></h2>
+          <p class="section-sub">Pick two or three of Krista's pigments, slide the ratios, and watch the colour mix live. Save your palette, then add the matching paints to your bag.</p>
+        </div>
+        <div class="lab-grid">
+          <div class="lab-card mx-stage reveal">
+            <canvas id="mixCanvas" width="720" height="460" role="img" aria-label="Live preview of the mixed colour. Pick pigments to see them flow into the mix."></canvas>
+            <div class="mx-readout" aria-live="polite">
+              <span class="mx-chip" id="mixChip"></span>
+              <div><strong id="mixTitle">Pick a pigment to begin</strong><small id="mixHex">No colour yet</small></div>
+            </div>
+          </div>
+          <div class="lab-card mx-controls reveal" style="--i:1">
+            <h3>1. Choose 2–3 pigments</h3>
+            <div class="mx-pigments" id="mixPigments"></div>
+            <p class="lab-note">Colours are on-screen approximations; real paint can look different.</p>
+            <h3>2. Set the ratio</h3>
+            <div id="mixSliders"></div>
+            <div class="mx-actions">
+              <button type="button" class="btn btn-primary" id="mixAddBag" disabled>Add matching paints to bag</button>
+              <button type="button" class="btn btn-outline" id="mixUseInPaint" disabled>Paint with this mix</button>
+            </div>
+            <h3>3. Save it</h3>
+            <form class="mx-save" id="mixSaveForm" novalidate>
+              <div class="form-field">
+                <label for="mixPaletteName">Palette name</label>
+                <input type="text" id="mixPaletteName" maxlength="24" placeholder="e.g. Autumn sky" autocomplete="off" />
+                <small class="field-error"></small>
+              </div>
+              <button type="submit" class="btn btn-outline">Save palette</button>
+            </form>
+            <h3>Saved palettes</h3>
+            <ul class="mx-saved" id="mixSaved"></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Paint with Krista -->
+    <section class="lab-section" id="paint-studio" aria-labelledby="paintTitle">
+      <div class="container">
+        <div class="section-header center reveal">
+          <span class="eyebrow">Studio Lab · Try before you buy</span>
+          <h2 id="paintTitle">Paint with <em>Krista</em></h2>
+          <p class="section-sub">Pick a brush and a colour, then paint right here. Every brush matches a real product in the shop, so you can try it before you buy it.</p>
+        </div>
+        <div class="lab-grid">
+          <div class="lab-card ps-stage reveal">
+            <div class="ps-wrap">
+              <canvas id="paintCanvas" width="1000" height="640" role="img" aria-label="Drawing canvas. Use a mouse, finger or pen to paint."></canvas>
+              <div class="ps-hint" id="psHint">Click or touch here and start painting</div>
+            </div>
+            <div class="ps-toolbar">
+              <button type="button" class="btn btn-outline" id="psUndo" disabled>Undo</button>
+              <button type="button" class="btn btn-outline" id="psClear">Clear canvas</button>
+              <button type="button" class="btn btn-primary" id="psSave">Download my painting</button>
+            </div>
+          </div>
+          <div class="lab-card ps-tools reveal" style="--i:1">
+            <h3>Brush</h3>
+            <div id="psBrushes"></div>
+            <h3>Colour</h3>
+            <div class="ps-colors" id="psColors"></div>
+            <div class="ps-colors-row">
+              <label for="psColor" class="lab-note" style="margin:0">Custom</label>
+              <input type="color" id="psColor" value="#c0643f" aria-label="Pick any colour" />
+              <button type="button" class="mini-btn" id="psUseMix">Use my mixed colour</button>
+            </div>
+            <h3>Brush size</h3>
+            <div class="ps-size">
+              <input type="range" id="psSize" min="6" max="70" value="26" aria-label="Brush size" />
+              <output id="psSizeVal" for="psSize">26</output>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- Bundles -->
     <section class="bundles-section" id="bundles">
       <div class="container">
@@ -1027,7 +1209,7 @@
             <h3>What's included</h3>
             <ul>
               <li><strong>Pages:</strong> one-page site with Home, Shop by Craft, Artworks, Studio Collection, Bundles, Reviews, Krista's Story and this section</li>
-              <li><strong>Features:</strong> product catalog, search, category filter, sort, quick view, wishlist, Studio Bag with quantities and selection, free-shipping progress, login / sign up, checkout form with validation, newsletter</li>
+              <li><strong>Features:</strong> product catalog, search, category filter, sort, quick view, wishlist, Studio Bag with quantities and selection, free-shipping progress, login / sign up, checkout form with validation, newsletter, Palette Mixer and a Paint with Krista drawing canvas</li>
               <li><strong>Users:</strong> guests can browse and fill their bag; registered customers can check out</li>
             </ul>
           </article>
@@ -1036,7 +1218,8 @@
             <h3>What's not included</h3>
             <ul>
               <li>Front-end demo only: there is no server or database</li>
-              <li>Accounts, bag, wishlist and orders are saved in this browser (localStorage), so they do not sync across devices</li>
+              <li>Accounts, bag, wishlist, orders and saved palettes are saved in this browser (localStorage), so they do not sync across devices</li>
+              <li>Paintings made on the canvas are not stored on the site (download them as a PNG), and pigment colours are on-screen approximations</li>
               <li>Passwords are only lightly encoded and not secure, so please do not use a real password</li>
               <li>No real payment or delivery: checkout only records a demo order and sends no email</li>
               <li>Products are a fixed list in the code, with no admin page</li>
@@ -1073,6 +1256,8 @@
         <a href="#catalog" onclick="filterByCategory('Paper')">Cotton Rag &amp; Journals</a>
         <a href="#bundles">Curated Studio Bundles</a>
         <a href="#artworks">Original Artworks</a>
+        <a href="#palette-mixer">Palette Mixer</a>
+        <a href="#paint-studio">Paint with Krista</a>
       </div>
       <div class="footer-links">
         <h4>Studio Care</h4>
@@ -1255,7 +1440,10 @@
         kristaNote: "Keeps your neck comfortable during long studio sessions and folds flat into a tote bag." },
       { id: 9, name: "Plein Air Watercolor Travel Kit", category: "Kits", price: 400, rating: 5.0, reviews: 142, badge: "Krista's Pick", image: "pic_10.jpg",
         description: "Pocket brass water flask, 12-color travel tin, collapsible sable brush, and linen pouch for outdoor sketching.",
-        kristaNote: "Everything I pack when heading out to paint on location—fits right inside a coat pocket." }
+        kristaNote: "Everything I pack when heading out to paint on location—fits right inside a coat pocket." },
+      { id: 10, name: "Single-Pigment Artist Paint Tube", category: "Paints", price: 120, rating: 4.9, reviews: 37, badge: "Pick Your Color", image: "pic_2.jpg", colors: true,
+        description: "One 20ml tube of Krista's pigment in the color you choose. These are the same colors used in the Palette Mixer.",
+        kristaNote: "Mixed something you love in the Studio Lab? Grab the exact tubes here and recreate it at your own table." }
     ];
 
     const heroSlides = [
@@ -1695,11 +1883,25 @@
           <p class="modal-price">${formatPeso(item.price)} <span style="font-size:.8rem;font-weight:500;color:var(--ink-muted)">&nbsp;★ ${item.rating.toFixed(1)} (${item.reviews})</span></p>
           <p class="modal-desc">${item.description}</p>
           <div class="krista-note-box"><strong>Krista's Studio Note:</strong> "${item.kristaNote}"</div>
+          ${item.colors ? `<p class="tube-label">Color: <strong id="tubeColorName"></strong></p>
+          <div class="tube-colors" id="tubeColors" role="group" aria-label="Choose a paint color">${pigments.map((pg) => `<button type="button" class="tube-swatch" data-pig="${pg.id}" style="background:${pg.hex}" title="${escapeHtml(pg.name)}" aria-label="${escapeHtml(pg.name)}" aria-pressed="false"></button>`).join("")}</div>` : ""}
           <button class="btn btn-primary btn-block" id="modalAddBtn">Add to Studio Bag — ${formatPeso(item.price)}</button>
         </div>`;
 
+      let chosenColor = null;
+      if (item.colors) {
+        const pick = (pigId) => {
+          chosenColor = pigId;
+          $$(".tube-swatch", modalBody).forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.pig === pigId)));
+          $("#tubeColorName").textContent = pigments.find((x) => x.id === pigId).name;
+        };
+        $("#tubeColors").addEventListener("click", (e) => { const b = e.target.closest("[data-pig]"); if (b) pick(b.dataset.pig); });
+        pick(pigments[0].id);
+      }
+
       $("#modalAddBtn").addEventListener("click", (e) => {
-        addToCart(item.id, e.currentTarget);
+        if (item.colors) addColorToCart(chosenColor, e.currentTarget);
+        else addToCart(item.id, e.currentTarget);
         closeQuickView();
       });
 
@@ -1741,6 +1943,8 @@
     function addToCart(id, sourceEl) {
       const product = products.find((p) => p.id === id);
       if (!product) return;
+      // Color products need a color first, so open the picker
+      if (product.colors) { openQuickView(id); return; }
       purchaseBanner.classList.remove("show");
 
       const existing = cart.find((item) => item.id === id);
@@ -1750,6 +1954,20 @@
       updateCartUI();
       flyToBag(sourceEl, product.image);
       showToast(`Added "${product.name}" to your Studio Bag`);
+    }
+
+    // Adds ONE specific color of the single-pigment paint tube (used by the quick view and the Palette Mixer)
+    function addColorToCart(pigId, sourceEl, quiet) {
+      const product = products.find((p) => p.colors);
+      const pg = pigments.find((x) => x.id === pigId);
+      if (!product || !pg) return;
+      purchaseBanner.classList.remove("show");
+      const cartId = `tube-${pg.id}`;
+      const existing = cart.find((item) => item.id === cartId);
+      if (existing) { existing.qty += 1; existing.selected = true; }
+      else cart.push({ id: cartId, name: `${pg.name} Paint Tube`, price: product.price, image: product.image, color: pg.hex, qty: 1, selected: true });
+      updateCartUI();
+      if (!quiet) { flyToBag(sourceEl, product.image); showToast(`Added "${pg.name} Paint Tube" to your Studio Bag`); }
     }
 
     function addBundleToCart(name, price, image) {
@@ -1841,7 +2059,7 @@
           <input type="checkbox" class="item-checkbox" data-id="${item.id}" ${item.selected ? "checked" : ""} aria-label="Select ${escapeHtml(item.name)} to buy" />
           <img src="${item.image}" alt="${escapeHtml(item.name)}" />
           <div class="cart-item-info">
-            <div class="cart-item-title">${item.name}</div>
+            <div class="cart-item-title">${item.color ? `<i class="cart-color-dot" style="background:${escapeHtml(item.color)}"></i>` : ""}${item.name}</div>
             <div class="cart-item-price">${formatPeso(item.price * item.qty)}</div>
             <div class="cart-item-actions">
               <div class="qty-controls">
@@ -2413,7 +2631,625 @@
     }
 
     /* =====================================================
-       17. INIT
+       17. PALETTE MIXER (Studio Lab)
+       Pick 2-3 pigments, set the ratio with sliders, watch the mix live on a canvas,
+       save palettes (localStorage) and add the matching paints to the bag.
+    ===================================================== */
+    STORE.palettes = "kp_palettes";
+    const MAX_PIGMENTS = 3;
+    const MAX_PALETTES = 8;
+
+    // Every pigment belongs to a real product, so a mix can be bought.
+    const pigments = [
+      { id: "raw-umber",    name: "Raw Umber",        hex: "#7A5C3E", product: 1 },
+      { id: "terracotta",   name: "Terracotta",       hex: "#C0643F", product: 1 },
+      { id: "burnt-sienna", name: "Burnt Sienna",     hex: "#94472B", product: 1 },
+      { id: "warm-ochre",   name: "Warm Ochre",       hex: "#C99A4B", product: 1 },
+      { id: "alizarin",     name: "Alizarin Crimson", hex: "#9B1F36", product: 7 },
+      { id: "yellow-ochre", name: "Yellow Ochre",     hex: "#D7A63E", product: 7 },
+      { id: "buff",         name: "Titanium Buff",    hex: "#E5D6B8", product: 7 },
+      { id: "sap-green",    name: "Sap Green",        hex: "#4F7A3A", product: 4 },
+      { id: "ultramarine",  name: "Ultramarine",      hex: "#38479F", product: 4 },
+      { id: "rose-madder",  name: "Rose Madder",      hex: "#CF6F86", product: 4 }
+    ];
+    const PRODUCT_SHORT = { 1: "Gouache set", 4: "Watercolor set", 7: "Oil trio" };
+
+    // Used to describe the mix in words ("Looks like warm ochre")
+    const COLOR_NAMES = [
+      ["raw umber", [130, 102, 68]], ["burnt umber", [92, 64, 51]], ["burnt sienna", [138, 59, 38]],
+      ["terracotta", [192, 100, 63]], ["warm ochre", [201, 154, 75]], ["sand", [216, 195, 160]],
+      ["cream", [234, 223, 200]], ["olive", [107, 107, 58]], ["sage", [138, 154, 120]],
+      ["forest green", [53, 94, 59]], ["teal", [47, 111, 115]], ["slate blue", [74, 93, 138]],
+      ["indigo", [46, 58, 110]], ["plum", [91, 58, 94]], ["rose", [196, 124, 134]],
+      ["crimson", [142, 27, 48]], ["charcoal", [58, 56, 53]], ["warm grey", [140, 132, 122]],
+      ["dusty pink", [216, 166, 160]], ["mustard", [201, 162, 39]], ["sky blue", [143, 181, 214]],
+      ["slate grey", [96, 98, 104]], ["stone", [150, 145, 135]], ["taupe", [125, 110, 98]],
+      ["chocolate", [90, 60, 42]], ["rust", [160, 76, 40]], ["deep red", [120, 30, 40]],
+      ["moss green", [90, 110, 60]], ["pale yellow", [235, 220, 150]], ["golden yellow", [215, 166, 62]],
+      ["lavender", [150, 140, 180]], ["navy", [30, 40, 85]], ["dark grey", [78, 78, 82]],
+      ["grey green", [80, 100, 84]], ["deep green", [50, 85, 60]], ["red", [185, 50, 55]], ["orange", [215, 120, 50]]
+    ];
+
+    // --- colour helpers (shared with Paint with Krista below) ---
+    function hexToRgb(hex) { return [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16)); }
+    function rgbToHex(rgb) { return "#" + rgb.map((v) => Math.round(v).toString(16).padStart(2, "0")).join("").toUpperCase(); }
+    function rgbCss(rgb) { return `rgb(${Math.round(rgb[0])}, ${Math.round(rgb[1])}, ${Math.round(rgb[2])})`; }
+    function rgba(rgb, a) { return `rgba(${Math.round(rgb[0])}, ${Math.round(rgb[1])}, ${Math.round(rgb[2])}, ${a})`; }
+    function shade(rgb, amt) { return rgb.map((v) => Math.max(0, Math.min(255, v + amt))); }
+    function pigmentById(id) { return pigments.find((p) => p.id === id); }
+
+    /* Mixing paint is subtractive: pigments absorb light, so averaging RGB looks muddy and wrong
+       (yellow + blue would give grey). A simple Kubelka-Munk style model fixes this: convert each
+       channel to an "absorption" value, take the weighted average of absorption, convert back. */
+    function mixRgb(items) {
+      if (items.length === 1) return items[0].rgb.slice();
+      return [0, 1, 2].map((c) => {
+        let ks = 0;
+        items.forEach((it) => {
+          const R = Math.min(0.98, Math.max(0.02, it.rgb[c] / 255));
+          ks += it.share * ((1 - R) * (1 - R)) / (2 * R);
+        });
+        const R = 1 + ks - Math.sqrt(ks * ks + 2 * ks);
+        return Math.round(Math.min(1, Math.max(0, R)) * 255);
+      });
+    }
+    // Slider weights -> shares that add up to 1
+    function sharesOf(sel) {
+      const total = sel.reduce((s, i) => s + i.w, 0);
+      return sel.map((i) => (total > 0 ? i.w / total : 1 / sel.length));
+    }
+    function nearestColorName(rgb) {
+      let best = COLOR_NAMES[0], bestD = Infinity;
+      COLOR_NAMES.forEach((entry) => {
+        const d = (entry[1][0] - rgb[0]) ** 2 + (entry[1][1] - rgb[1]) ** 2 + (entry[1][2] - rgb[2]) ** 2;
+        if (d < bestD) { bestD = d; best = entry; }
+      });
+      return best[0];
+    }
+
+    // --- state ---
+    const mixCanvas = $("#mixCanvas");
+    const mctx = mixCanvas.getContext("2d");
+    const mixPigmentsEl = $("#mixPigments");
+    const mixSlidersEl = $("#mixSliders");
+    const mixSavedEl = $("#mixSaved");
+    const mixAddBtn = $("#mixAddBag");
+    const mixPaintBtn = $("#mixUseInPaint");
+    const mixForm = $("#mixSaveForm");
+    const mixNameInput = $("#mixPaletteName");
+
+    let mixSel = [];              // selected pigments: [{ id, w }]  (w = slider weight 0-100)
+    let mixCur = null;            // colour currently shown on the canvas (eases toward the target)
+    const mixDabR = {};           // eased radius of each pigment dab
+    let mixVisible = false;
+    let mixRaf = 0;
+
+    function validPalette(p) {
+      return p && typeof p.id === "string" && typeof p.name === "string" && Array.isArray(p.items) &&
+        p.items.length >= 2 && p.items.length <= MAX_PIGMENTS &&
+        p.items.every((i) => i && pigmentById(i.id) && Number.isFinite(i.w));
+    }
+    let palettes = store.get(STORE.palettes, []);
+    palettes = Array.isArray(palettes) ? palettes.filter(validPalette) : [];
+
+    function mixTargetRgb() {
+      if (!mixSel.length) return null;
+      const sh = sharesOf(mixSel);
+      return mixRgb(mixSel.map((s, i) => ({ rgb: hexToRgb(pigmentById(s.id).hex), share: sh[i] })));
+    }
+    function getMixHex() {
+      const rgb = mixTargetRgb();
+      return rgb ? rgbToHex(rgb) : null;
+    }
+
+    // --- canvas drawing ---
+    function blobPath(cx, cy, R, t) {
+      const k = reduceMotion ? 0 : t;
+      mctx.beginPath();
+      for (let a = 0; a <= 64; a++) {
+        const th = (a / 64) * Math.PI * 2;
+        const r = R + 7 * Math.sin(3 * th + k * 0.0012) + 4 * Math.sin(5 * th - k * 0.0009);
+        const x = cx + Math.cos(th) * r, y = cy + Math.sin(th) * r * 0.9;
+        if (a) mctx.lineTo(x, y); else mctx.moveTo(x, y);
+      }
+      mctx.closePath();
+    }
+
+    function drawMix(t) {
+      const W = mixCanvas.width, H = mixCanvas.height, cx = W / 2, cy = H / 2;
+      const bg = mctx.createRadialGradient(cx, cy, 30, cx, cy, W * 0.65);
+      bg.addColorStop(0, "#3b342f");
+      bg.addColorStop(1, "#211d1a");
+      mctx.fillStyle = bg;
+      mctx.fillRect(0, 0, W, H);
+
+      const target = mixTargetRgb();
+      if (!target) {
+        mixCur = null;
+        mctx.setLineDash([8, 10]);
+        mctx.strokeStyle = "rgba(241, 235, 227, .28)";
+        mctx.lineWidth = 2;
+        mctx.beginPath(); mctx.arc(cx, cy, 108, 0, Math.PI * 2); mctx.stroke();
+        mctx.setLineDash([]);
+        mctx.fillStyle = "rgba(241, 235, 227, .7)";
+        mctx.font = '600 15px "Plus Jakarta Sans", sans-serif';
+        mctx.textAlign = "center";
+        mctx.fillText("Pick 2–3 pigments to start mixing", cx, cy + 5);
+        return;
+      }
+
+      if (!mixCur) mixCur = target.slice();
+      for (let i = 0; i < 3; i++) mixCur[i] += (target[i] - mixCur[i]) * (reduceMotion ? 1 : 0.14);
+      const col = mixCur.map(Math.round);
+      const n = mixSel.length, sh = sharesOf(mixSel);
+      const angles = n === 1 ? [Math.PI] : n === 2 ? [Math.PI * 1.12, Math.PI * 1.88] : [Math.PI * 1.17, Math.PI * 1.83, Math.PI * 0.5];
+      const pos = mixSel.map((s, i) => ({ x: cx + Math.cos(angles[i]) * 255, y: cy + Math.sin(angles[i]) * 150, bottom: Math.sin(angles[i]) > 0.9 }));
+
+      // 1) flowing dots from each pigment into the mix
+      mctx.lineCap = "round";
+      mixSel.forEach((s, i) => {
+        const rgb = hexToRgb(pigmentById(s.id).hex);
+        const lw = 3 + sh[i] * 12;
+        mctx.setLineDash([0.1, 10 + lw]);
+        mctx.lineDashOffset = -(t || 0) * 0.025;
+        mctx.strokeStyle = rgba(rgb, 0.9);
+        mctx.lineWidth = lw;
+        mctx.beginPath();
+        mctx.moveTo(pos[i].x, pos[i].y);
+        mctx.quadraticCurveTo((pos[i].x + cx) / 2 + Math.sin((t || 0) * 0.001 + i) * 14, (pos[i].y + cy) / 2 - 20, cx, cy);
+        mctx.stroke();
+      });
+      mctx.setLineDash([]);
+
+      // 2) the mixed puddle in the middle
+      const R = 112 + (reduceMotion ? 0 : Math.sin(t * 0.0015) * 3);
+      mctx.save();
+      mctx.shadowColor = "rgba(0, 0, 0, .5)";
+      mctx.shadowBlur = 34;
+      mctx.shadowOffsetY = 12;
+      blobPath(cx, cy, R, t);
+      const fillG = mctx.createRadialGradient(cx - R * 0.3, cy - R * 0.35, R * 0.1, cx, cy, R * 1.1);
+      fillG.addColorStop(0, rgbCss(shade(col, 26)));
+      fillG.addColorStop(0.6, rgbCss(col));
+      fillG.addColorStop(1, rgbCss(shade(col, -26)));
+      mctx.fillStyle = fillG;
+      mctx.fill();
+      mctx.restore();
+
+      mctx.save();
+      blobPath(cx, cy, R, t);
+      mctx.clip();
+      for (let k = 0; k < 9; k++) {   // faint brush streaks so it feels like paint
+        const y = cy - R + (k + 0.5) * ((2 * R) / 9);
+        mctx.strokeStyle = k % 2 ? "rgba(255, 255, 255, .07)" : "rgba(0, 0, 0, .08)";
+        mctx.lineWidth = 3 + (k % 3);
+        mctx.beginPath();
+        mctx.moveTo(cx - R, y);
+        mctx.bezierCurveTo(cx - R * 0.3, y - 14 + Math.sin(k) * 8, cx + R * 0.3, y + 14 - Math.cos(k) * 8, cx + R, y);
+        mctx.stroke();
+      }
+      mctx.fillStyle = "rgba(255, 255, 255, .13)";
+      mctx.beginPath(); mctx.ellipse(cx - R * 0.35, cy - R * 0.4, R * 0.32, R * 0.16, -0.5, 0, Math.PI * 2); mctx.fill();
+      mctx.restore();
+      blobPath(cx, cy, R, t);
+      mctx.strokeStyle = "rgba(0, 0, 0, .25)";
+      mctx.lineWidth = 2;
+      mctx.stroke();
+
+      // 3) pigment dabs with their share
+      mixSel.forEach((s, i) => {
+        const pg = pigmentById(s.id), rgb = hexToRgb(pg.hex);
+        const rT = 24 + sh[i] * 34;
+        const r0 = mixDabR[s.id] === undefined ? 18 : mixDabR[s.id];
+        const r = (mixDabR[s.id] = r0 + (rT - r0) * (reduceMotion ? 1 : 0.16));
+        const { x, y } = pos[i];
+        const dg = mctx.createRadialGradient(x - r * 0.3, y - r * 0.3, r * 0.1, x, y, r);
+        dg.addColorStop(0, rgbCss(shade(rgb, 32)));
+        dg.addColorStop(1, rgbCss(rgb));
+        mctx.fillStyle = dg;
+        mctx.beginPath(); mctx.arc(x, y, r, 0, Math.PI * 2); mctx.fill();
+        mctx.strokeStyle = "rgba(255, 255, 255, .28)";
+        mctx.lineWidth = 2;
+        mctx.stroke();
+        const lum = 0.299 * rgb[0] + 0.587 * rgb[1] + 0.114 * rgb[2];
+        mctx.fillStyle = lum > 150 ? "#1E1C1A" : "#FFFFFF";
+        mctx.font = '700 15px "Plus Jakarta Sans", sans-serif';
+        mctx.textAlign = "center";
+        mctx.fillText(Math.round(sh[i] * 100) + "%", x, y + 5);
+        mctx.fillStyle = "rgba(241, 235, 227, .85)";
+        mctx.font = '600 13px "Plus Jakarta Sans", sans-serif';
+        if (pos[i].bottom) { mctx.textAlign = "left"; mctx.fillText(pg.name, x + r + 12, y + 5); }
+        else { mctx.textAlign = "center"; mctx.fillText(pg.name, x, y - r - 10); }
+      });
+    }
+    function mixLoop(t) {
+      mixRaf = 0;
+      drawMix(t);
+      if (mixVisible && !reduceMotion) mixRaf = requestAnimationFrame(mixLoop);
+    }
+    function kickMix() { if (!mixRaf) mixRaf = requestAnimationFrame(mixLoop); }
+    new IntersectionObserver((entries) => {
+      mixVisible = entries[0].isIntersecting;
+      if (mixVisible) kickMix();
+    }, { threshold: 0.05 }).observe(mixCanvas);
+
+    // --- UI ---
+    function renderPigments() {
+      mixPigmentsEl.innerHTML = pigments.map((p) => `
+        <button type="button" class="mx-pig" data-pig="${p.id}" aria-pressed="false">
+          <i class="mx-dot" style="background:${p.hex}"></i>
+          <span><span class="t">${escapeHtml(p.name)}</span><span class="s">${PRODUCT_SHORT[p.product]}</span></span>
+        </button>`).join("");
+    }
+    function renderSliders() {
+      if (!mixSel.length) {
+        mixSlidersEl.innerHTML = '<p class="mx-empty">Select pigments above to unlock the ratio sliders.</p>';
+        return;
+      }
+      const sh = sharesOf(mixSel);
+      mixSlidersEl.innerHTML = mixSel.map((s, i) => {
+        const pg = pigmentById(s.id);
+        return `
+          <div class="mx-row">
+            <label for="mixW-${s.id}"><i class="mx-dot" style="background:${pg.hex}"></i>${escapeHtml(pg.name)}</label>
+            <input type="range" id="mixW-${s.id}" min="0" max="100" value="${s.w}" data-w="${s.id}" />
+            <output id="mixP-${s.id}" for="mixW-${s.id}">${Math.round(sh[i] * 100)}%</output>
+          </div>`;
+      }).join("");
+    }
+    function updateShareLabels() {
+      const sh = sharesOf(mixSel);
+      mixSel.forEach((s, i) => { $("#mixP-" + s.id).textContent = Math.round(sh[i] * 100) + "%"; });
+    }
+    function updateMixReadout() {
+      const rgb = mixTargetRgb();
+      $("#mixChip").style.background = rgb ? rgbCss(rgb) : "";
+      if (!rgb) {
+        $("#mixTitle").textContent = "Pick a pigment to begin";
+        $("#mixHex").textContent = "No colour yet";
+      } else if (mixSel.length === 1) {
+        $("#mixTitle").textContent = pigmentById(mixSel[0].id).name;
+        $("#mixHex").textContent = `${rgbToHex(rgb)} · add another pigment to start mixing`;
+      } else {
+        $("#mixTitle").textContent = `Looks like ${nearestColorName(rgb)}`;
+        $("#mixHex").textContent = `${rgbToHex(rgb)} · RGB ${rgb.join(", ")}`;
+      }
+      mixAddBtn.disabled = mixSel.length < 1;
+      mixPaintBtn.disabled = mixSel.length < 1;
+    }
+    function syncPigmentButtons() {
+      $$(".mx-pig", mixPigmentsEl).forEach((b) => b.setAttribute("aria-pressed", String(mixSel.some((s) => s.id === b.dataset.pig))));
+    }
+    function selectionChanged() {
+      syncPigmentButtons();
+      renderSliders();
+      updateMixReadout();
+      kickMix();
+    }
+
+    mixPigmentsEl.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-pig]");
+      if (!btn) return;
+      const id = btn.dataset.pig;
+      const i = mixSel.findIndex((s) => s.id === id);
+      if (i !== -1) mixSel.splice(i, 1);
+      else {
+        if (mixSel.length >= MAX_PIGMENTS) { showToast(`You can mix up to ${MAX_PIGMENTS} pigments. Tap one to remove it first.`); return; }
+        mixSel.push({ id, w: 50 });
+      }
+      setError(mixNameInput, "");
+      selectionChanged();
+    });
+
+    mixSlidersEl.addEventListener("input", (e) => {
+      const el = e.target.closest("[data-w]");
+      if (!el) return;
+      const s = mixSel.find((x) => x.id === el.dataset.w);
+      if (!s) return;
+      s.w = Number(el.value);
+      updateShareLabels();
+      updateMixReadout();
+      kickMix();
+    });
+
+    mixAddBtn.addEventListener("click", () => {
+      if (!mixSel.length) return;
+      // Add the exact colors picked in the mixer, one paint tube per color
+      mixSel.forEach((s) => addColorToCart(s.id, mixAddBtn, true));
+      flyToBag(mixAddBtn, products.find((p) => p.colors).image);
+      showToast(`Added ${mixSel.map((s) => pigmentById(s.id).name).join(", ")} to your Studio Bag`);
+    });
+
+    mixPaintBtn.addEventListener("click", () => {
+      const hex = getMixHex();
+      if (!hex) return;
+      psSetColor(hex);
+      $("#paint-studio").scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth" });
+      showToast("Your mix is now your paint colour");
+    });
+
+    // Saved palettes (localStorage)
+    function renderSaved() {
+      if (!palettes.length) { mixSavedEl.innerHTML = '<li class="mx-empty">No saved palettes yet. Mix a colour and save it above.</li>'; return; }
+      mixSavedEl.innerHTML = palettes.map((p) => `
+        <li>
+          <span class="mx-minidots">${p.items.map((i) => `<i style="background:${pigmentById(i.id).hex}"></i>`).join("")}<i style="background:${escapeHtml(p.hex)}"></i></span>
+          <div class="mx-saved-info"><strong>${escapeHtml(p.name)}</strong><small>${escapeHtml(p.hex)}</small></div>
+          <button type="button" class="mini-btn" data-load="${p.id}">Load</button>
+          <button type="button" class="mini-btn" data-del="${p.id}" aria-label="Delete palette ${escapeHtml(p.name)}">Delete</button>
+        </li>`).join("");
+    }
+    mixForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = mixNameInput.value.trim();
+      let msg = "";
+      if (mixSel.length < 2) msg = "Pick at least 2 pigments before saving.";
+      else if (name.length < 2) msg = "Give your palette a name (at least 2 characters).";
+      else if (name.length > 24) msg = "Keep the name to 24 characters or fewer.";
+      else if (palettes.length >= MAX_PALETTES && !palettes.some((p) => p.name.toLowerCase() === name.toLowerCase())) msg = `You can keep ${MAX_PALETTES} palettes. Delete one first.`;
+      if (!setError(mixNameInput, msg)) return;
+
+      const entry = { id: Date.now().toString(36), name, hex: getMixHex(), items: mixSel.map((s) => ({ id: s.id, w: s.w })) };
+      const existing = palettes.findIndex((p) => p.name.toLowerCase() === name.toLowerCase());
+      if (existing !== -1) palettes[existing] = entry; else palettes.unshift(entry);
+      store.set(STORE.palettes, palettes);
+      renderSaved();
+      mixForm.reset();
+      showToast(`Saved palette "${name}"`);
+    });
+    mixSavedEl.addEventListener("click", (e) => {
+      const load = e.target.closest("[data-load]");
+      const del = e.target.closest("[data-del]");
+      if (load) {
+        const p = palettes.find((x) => x.id === load.dataset.load);
+        if (!p) return;
+        mixSel = p.items.map((i) => ({ id: i.id, w: i.w }));
+        selectionChanged();
+        showToast(`Loaded "${p.name}"`);
+      }
+      if (del) {
+        const p = palettes.find((x) => x.id === del.dataset.del);
+        palettes = palettes.filter((x) => x.id !== del.dataset.del);
+        store.set(STORE.palettes, palettes);
+        renderSaved();
+        if (p) showToast(`Deleted "${p.name}"`);
+      }
+    });
+
+    renderPigments();
+    renderSliders();
+    renderSaved();
+    updateMixReadout();
+    kickMix();
+
+    /* =====================================================
+       18. PAINT WITH KRISTA (Studio Lab)
+       A drawing canvas with three brushes. Each brush is tied to a real product in the shop.
+       Pointer events make it work with mouse, finger and pen.
+    ===================================================== */
+    const BRUSHES = [
+      { id: "watercolor", name: "Watercolor wash", desc: "Soft, see-through layers that darken where you overlap.", product: 4 },
+      { id: "gouache",    name: "Gouache",         desc: "Flat, opaque, matte colour that covers what is underneath.", product: 1 },
+      { id: "knife",      name: "Palette knife",   desc: "Thick, ridged impasto strokes that drag across the paper.", product: 5 }
+    ];
+    const PAPER = "#F6F0E4";
+    const pCanvas = $("#paintCanvas");
+    const pctx = pCanvas.getContext("2d", { willReadFrequently: true });
+    const pHint = $("#psHint");
+    const undoBtn = $("#psUndo");
+    const undoStack = [];
+    let pBrush = "watercolor";
+    let pColor = "#C0643F";
+    let pSize = 26;
+    let pDrawing = false;
+    let pLast = null;
+    let pPrevN = null;      // previous knife-blade normal (used to join segments on curves)
+
+    function paintPaper() {
+      const W = pCanvas.width, H = pCanvas.height;
+      pctx.globalCompositeOperation = "source-over";
+      pctx.globalAlpha = 1;
+      pctx.fillStyle = PAPER;
+      pctx.fillRect(0, 0, W, H);
+      let seed = 7;                                   // fixed seed -> the same paper grain every time
+      const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+      for (let i = 0; i < 5000; i++) {
+        pctx.fillStyle = rnd() > 0.5 ? "rgba(120, 100, 70, .05)" : "rgba(255, 255, 255, .35)";
+        pctx.fillRect(rnd() * W, rnd() * H, 1.5, 1.5);
+      }
+    }
+
+    function pointerPos(e) {
+      const r = pCanvas.getBoundingClientRect();
+      return { x: (e.clientX - r.left) * (pCanvas.width / r.width), y: (e.clientY - r.top) * (pCanvas.height / r.height) };
+    }
+
+    // Brush 1: watercolor. Soft, low-opacity dabs blended with "multiply" so overlaps get darker.
+    function stampWatercolor(x, y) {
+      const rgb = hexToRgb(pColor), r = pSize * 0.6 * (0.94 + Math.random() * 0.12);
+      pctx.globalCompositeOperation = "multiply";
+      const g = pctx.createRadialGradient(x, y, 0, x, y, r);
+      g.addColorStop(0, rgba(rgb, 0.11));
+      g.addColorStop(0.7, rgba(rgb, 0.075));
+      g.addColorStop(1, rgba(rgb, 0));
+      pctx.fillStyle = g;
+      pctx.beginPath(); pctx.arc(x, y, r, 0, Math.PI * 2); pctx.fill();
+      pctx.globalCompositeOperation = "source-over";
+    }
+    // Brush 2: gouache. Fully opaque and flat, with a few bristle marks.
+    function stampGouache(x, y) {
+      const rgb = hexToRgb(pColor), r = pSize / 2;
+      pctx.globalCompositeOperation = "source-over";
+      pctx.fillStyle = pColor;
+      pctx.beginPath(); pctx.arc(x, y, r, 0, Math.PI * 2); pctx.fill();
+      pctx.lineWidth = Math.max(1, r * 0.08);
+      for (let k = 0; k < 3; k++) {
+        const a = Math.random() * Math.PI * 2, d = Math.random() * r * 0.8;
+        pctx.strokeStyle = rgba(shade(rgb, Math.random() > 0.5 ? 14 : -14), 0.35);
+        pctx.beginPath(); pctx.arc(x, y, d, a, a + 0.9); pctx.stroke();
+      }
+    }
+    // Brush 3: palette knife. A flat blade drags a ridged band of paint along the stroke.
+    function knifeSegment(a, b) {
+      const dx = b.x - a.x, dy = b.y - a.y, len = Math.hypot(dx, dy);
+      if (len < 1) return;
+      const nx = -dy / len, ny = dx / len, w = pSize * 0.9, rgb = hexToRgb(pColor);
+      pctx.globalCompositeOperation = "source-over";
+      pctx.fillStyle = pColor;
+      if (pPrevN) {                                   // join with the previous segment (no gaps on bends)
+        [1, -1].forEach((sgn) => {
+          pctx.beginPath();
+          pctx.moveTo(a.x, a.y);
+          pctx.lineTo(a.x + pPrevN.x * w * sgn, a.y + pPrevN.y * w * sgn);
+          pctx.lineTo(a.x + nx * w * sgn, a.y + ny * w * sgn);
+          pctx.closePath();
+          pctx.fill();
+        });
+      }
+      pPrevN = { x: nx, y: ny };
+      pctx.beginPath();
+      pctx.moveTo(a.x + nx * w, a.y + ny * w);
+      pctx.lineTo(b.x + nx * w, b.y + ny * w);
+      pctx.lineTo(b.x - nx * w, b.y - ny * w);
+      pctx.lineTo(a.x - nx * w, a.y - ny * w);
+      pctx.closePath();
+      pctx.fill();
+      pctx.lineCap = "round";
+      const lines = Math.max(3, Math.round(w / 3));
+      for (let k = 0; k <= lines; k++) {            // grooves: lighter on one side, darker on the other
+        const f = -1 + (2 * k) / lines, off = f * w * 0.92;
+        const amt = (f < 0 ? -1 : 1) * (10 + Math.random() * 26) * Math.abs(f) + (Math.random() - 0.5) * 16;
+        pctx.strokeStyle = rgba(shade(rgb, amt), 0.55);
+        pctx.lineWidth = 1.2 + Math.random() * 1.4;
+        pctx.beginPath(); pctx.moveTo(a.x + nx * off, a.y + ny * off); pctx.lineTo(b.x + nx * off, b.y + ny * off); pctx.stroke();
+      }
+      pctx.lineWidth = 2;
+      pctx.strokeStyle = rgba(shade(rgb, 45), 0.7);
+      pctx.beginPath(); pctx.moveTo(a.x + nx * w, a.y + ny * w); pctx.lineTo(b.x + nx * w, b.y + ny * w); pctx.stroke();
+      pctx.strokeStyle = rgba(shade(rgb, -45), 0.6);
+      pctx.beginPath(); pctx.moveTo(a.x - nx * w, a.y - ny * w); pctx.lineTo(b.x - nx * w, b.y - ny * w); pctx.stroke();
+    }
+
+    function strokeTo(p) {
+      const a = pLast, dx = p.x - a.x, dy = p.y - a.y, dist = Math.hypot(dx, dy);
+      if (pBrush === "knife") {
+        if (dist < 3) return;
+        knifeSegment(a, p);
+        pLast = p;
+        return;
+      }
+      const step = Math.max(1.5, pSize * 0.14);        // stamp along the path so fast strokes stay continuous
+      const n = Math.max(1, Math.floor(dist / step));
+      const stamp = pBrush === "watercolor" ? stampWatercolor : stampGouache;
+      for (let i = 1; i <= n; i++) stamp(a.x + (dx * i) / n, a.y + (dy * i) / n);
+      pLast = p;
+    }
+
+    function pushUndo() {
+      undoStack.push(pctx.getImageData(0, 0, pCanvas.width, pCanvas.height));
+      if (undoStack.length > 10) undoStack.shift();
+      undoBtn.disabled = false;
+    }
+
+    pCanvas.addEventListener("pointerdown", (e) => {
+      if (e.pointerType === "mouse" && e.button !== 0) return;
+      e.preventDefault();
+      pCanvas.setPointerCapture(e.pointerId);
+      pushUndo();
+      pDrawing = true;
+      pHint.classList.add("hide");
+      pLast = pointerPos(e);
+      pPrevN = null;
+      if (pBrush === "knife") { knifeSegment(pLast, { x: pLast.x + 2, y: pLast.y }); pPrevN = null; }
+      else (pBrush === "watercolor" ? stampWatercolor : stampGouache)(pLast.x, pLast.y);
+    });
+    pCanvas.addEventListener("pointermove", (e) => { if (pDrawing) strokeTo(pointerPos(e)); });
+    ["pointerup", "pointercancel"].forEach((ev) => pCanvas.addEventListener(ev, () => { pDrawing = false; }));
+
+    undoBtn.addEventListener("click", () => {
+      const snap = undoStack.pop();
+      if (snap) pctx.putImageData(snap, 0, 0);
+      undoBtn.disabled = undoStack.length === 0;
+    });
+    $("#psClear").addEventListener("click", () => {
+      pushUndo();
+      paintPaper();
+      pHint.classList.remove("hide");
+      showToast("Canvas cleared. Use Undo if you change your mind.");
+    });
+    $("#psSave").addEventListener("click", () => {
+      const a = document.createElement("a");
+      a.download = "my-painting-with-krista.png";
+      a.href = pCanvas.toDataURL("image/png");
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      showToast("Your painting was downloaded as a PNG");
+    });
+
+    // Brush picker (each brush shows the product it matches)
+    function renderBrushes() {
+      $("#psBrushes").innerHTML = BRUSHES.map((b) => {
+        const p = products.find((x) => x.id === b.product);
+        return `
+          <div class="ps-brush ${b.id === pBrush ? "active" : ""}" data-brush="${b.id}">
+            <button type="button" class="ps-brush-pick" data-pick="${b.id}" aria-pressed="${b.id === pBrush}">
+              <strong>${b.name}</strong><small>${b.desc}</small>
+            </button>
+            <div class="ps-brush-prod">
+              <span>Matches: ${escapeHtml(p.name)} · ${formatPeso(p.price)}</span>
+              <button type="button" class="add-btn" data-add-product="${p.id}">+ Add to Bag</button>
+            </div>
+          </div>`;
+      }).join("");
+    }
+    $("#psBrushes").addEventListener("click", (e) => {
+      const pick = e.target.closest("[data-pick]");
+      const add = e.target.closest("[data-add-product]");
+      if (pick) {
+        pBrush = pick.dataset.pick;
+        $$(".ps-brush").forEach((el) => {
+          const on = el.dataset.brush === pBrush;
+          el.classList.toggle("active", on);
+          $("[data-pick]", el).setAttribute("aria-pressed", String(on));
+        });
+      }
+      if (add) addToCart(Number(add.dataset.addProduct), add);
+    });
+
+    // Colour picker: Krista's pigments, any custom colour, or the colour from the Palette Mixer
+    function renderSwatches() {
+      $("#psColors").innerHTML = pigments.map((p) => `
+        <button type="button" class="ps-sw" data-sw="${p.hex}" style="background:${p.hex}" title="${escapeHtml(p.name)}" aria-label="${escapeHtml(p.name)}"></button>`).join("");
+    }
+    function psSetColor(hex) {
+      pColor = hex.toUpperCase();
+      $("#psColor").value = pColor.toLowerCase();
+      $$(".ps-sw").forEach((s) => s.classList.toggle("active", s.dataset.sw.toUpperCase() === pColor));
+    }
+    $("#psColors").addEventListener("click", (e) => {
+      const sw = e.target.closest("[data-sw]");
+      if (sw) psSetColor(sw.dataset.sw);
+    });
+    $("#psColor").addEventListener("input", (e) => psSetColor(e.target.value));
+    $("#psUseMix").addEventListener("click", () => {
+      const hex = getMixHex();
+      if (!hex) { showToast("Mix a colour in the Palette Mixer first."); return; }
+      psSetColor(hex);
+      showToast("Using your mixed colour");
+    });
+    $("#psSize").addEventListener("input", (e) => {
+      pSize = Number(e.target.value);
+      $("#psSizeVal").textContent = pSize;
+    });
+
+    paintPaper();
+    renderBrushes();
+    renderSwatches();
+    psSetColor(pColor);
+
+    /* =====================================================
+       19. INIT
     ===================================================== */
     setupHero();
     setupReviews();
